@@ -1,0 +1,26 @@
+<B_liste_regles>
+<table class="spip liste">
+	<thead>
+		<tr>
+			<th>Code</th>
+			<th>Référentiel</th>
+			<th>Titre</th>
+			<th>Niveau</th>
+			<th>Poids</th>
+			<th>Actif</th>
+		</tr>
+	</thead>
+	<tbody>
+	<BOUCLE_liste_regles(QUALISPIP_REGLES){par referentiel, code}>
+		<tr>
+			<td>#CODE</td>
+			<td>#REFERENTIEL</td>
+			<td>#TITRE</td>
+			<td>#NIVEAU</td>
+			<td>#POIDS</td>
+			<td>#ACTIF</td>
+		</tr>
+	</BOUCLE_liste_regles>
+	</tbody>
+</table>
+</B_liste_regles>

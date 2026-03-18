@@ -1,0 +1,63 @@
+[
+  {
+    "code": "A11Y-001",
+    "referentiel": "accessibilite_auto",
+    "titre": "La page déclare une langue",
+    "description": "La langue principale du document doit être déclarée.",
+    "objectif": "Améliorer l’accessibilité générale.",
+    "niveau": "critique",
+    "poids": 5,
+    "methode": "lang_defined",
+    "parametres": {},
+    "messages": {
+      "ok": "La langue du document est définie.",
+      "warning": "La langue semble absente.",
+      "ko": "La langue du document n’est pas définie.",
+      "na": "Règle non applicable."
+    },
+    "recommandation": "Déclarer l’attribut lang sur la racine HTML.",
+    "version_regle": "1.0.0",
+    "origine": "qualispip"
+  },
+  {
+    "code": "A11Y-002",
+    "referentiel": "accessibilite_auto",
+    "titre": "Les images disposent d’un attribut alt",
+    "description": "Les images informatives doivent comporter un texte alternatif pertinent.",
+    "objectif": "Améliorer l’accès aux contenus non textuels.",
+    "niveau": "important",
+    "poids": 4,
+    "methode": "images_alt",
+    "parametres": {},
+    "messages": {
+      "ok": "Toutes les images auditables disposent d’un alt.",
+      "warning": "Certaines images ne disposent pas d’un alt.",
+      "ko": "Les images ne disposent pas d’un alt exploitable.",
+      "na": "Aucune image détectée."
+    },
+    "recommandation": "Renseigner un alt pour les images utiles.",
+    "version_regle": "1.0.0",
+    "origine": "qualispip"
+  },
+  {
+    "code": "A11Y-003",
+    "referentiel": "accessibilite_auto",
+    "titre": "Les formulaires exposent des labels exploitables",
+    "description": "Les champs de formulaires devraient être associés à des labels lisibles.",
+    "objectif": "Améliorer l’accessibilité des formulaires.",
+    "niveau": "important",
+    "poids": 4,
+    "methode": "form_labels",
+    "parametres": {},
+    "messages": {
+        "ok": "Les formulaires auditables exposent des labels cohérents.",
+        "warning": "Certains champs de formulaire semblent dépourvus de label.",
+        "ko": "Les formulaires ne présentent pas des labels exploitables.",
+        "na": "Aucun formulaire détecté."
+    },
+    "recommandation": "Associer chaque champ à un label explicite.",
+    "version_regle": "1.0.0",
+    "origine": "qualispip"
+  }
+
+]

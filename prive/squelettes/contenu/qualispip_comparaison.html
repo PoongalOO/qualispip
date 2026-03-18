@@ -1,0 +1,11 @@
+[(#AUTORISER{qualispip,voir}|sinon_interdire_acces)]
+
+<h1>Comparaison d’audits</h1>
+
+<INCLURE{fond=prive/squelettes/inclure/qualispip_nav,env} />
+
+#FORMULAIRE_QUALISPIP_COMPARER_AUDITS
+
+[(#ENV{id_audit_a}|et{#ENV{id_audit_b}}|oui)
+	<INCLURE{fond=prive/squelettes/inclure/qualispip_bloc_comparaison, id_audit_a=#ENV{id_audit_a}, id_audit_b=#ENV{id_audit_b}} />
+]

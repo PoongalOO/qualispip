@@ -1,0 +1,27 @@
+<paquet
+	prefix="qualispip"
+	categorie="maintenance"
+	version="0.4.0"
+	etat="dev"
+	compatibilite="[4.4.0;4.4.*]"
+	logo="images/qualispip-64.png"
+	schema="1.0.0"
+>
+
+	<nom>QualiSPIP</nom>
+	<auteur>Poongaloo</auteur>
+	<licence>GPL</licence>
+	<!-- 
+		Plateforme d’audit qualité, SEO, accessibilité automatique et hygiène éditoriale pour SPIP.
+	 -->
+
+    <pipeline nom="declarer_tables_interfaces" inclure="base/qualispip.php" />
+	<pipeline nom="declarer_tables_objets_sql" inclure="base/qualispip.php" />
+	<pipeline nom="declarer_tables_auxiliaires" inclure="base/qualispip.php" />
+	<pipeline nom="autoriser" inclure="qualispip_pipelines.php" />
+	<pipeline nom="taches_generales_cron" inclure="qualispip_pipelines.php" />
+	<pipeline nom="insert_head_css" inclure="qualispip_pipelines.php" />
+	<pipeline nom="insert_head" inclure="qualispip_pipelines.php" />
+
+	<necessite nom="saisies" compatibilite="[4.0.0;]" />
+</paquet>

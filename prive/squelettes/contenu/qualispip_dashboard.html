@@ -1,0 +1,67 @@
+[(#AUTORISER{qualispip,voir}|sinon_interdire_acces)]
+
+<h1><:qualispip:qualispip_titre:></h1>
+
+<INCLURE{fond=prive/squelettes/inclure/qualispip_nav,env} />
+
+<BOUCLE_stats(QUALISPIP_AUDITS){par date_creation}{inverse}{0,1}>
+<div class="qualispip-cards">
+	<div class="qualispip-card">
+		<div class="qualispip-card__title">Score global</div>
+		<div class="qualispip-card__value">#SCORE_GLOBAL</div>
+	</div>
+	<div class="qualispip-card">
+		<div class="qualispip-card__title">SEO</div>
+		<div class="qualispip-card__value">#SCORE_SEO</div>
+	</div>
+	<div class="qualispip-card">
+		<div class="qualispip-card__title">Qualité</div>
+		<div class="qualispip-card__value">#SCORE_QUALITE</div>
+	</div>
+	<div class="qualispip-card">
+		<div class="qualispip-card__title">Accessibilité</div>
+		<div class="qualispip-card__value">#SCORE_ACCESSIBILITE</div>
+	</div>
+	<div class="qualispip-card">
+		<div class="qualispip-card__title">Hygiène</div>
+		<div class="qualispip-card__value">#SCORE_HYGIENE</div>
+	</div>
+</div>
+</BOUCLE_stats>
+
+<div class="ajax">
+	#FORMULAIRE_QUALISPIP_LANCER_AUDIT
+</div>
+
+<p>
+	<a class="btn" href="[(#URL_ECRIRE{qualispip_comparaison})]">Comparer des audits</a>
+	<a class="btn" href="[(#URL_ECRIRE{qualispip_configuration})]">Configurer</a>
+</p>
+
+<B_audits>
+<h2>Derniers audits</h2>
+<table class="spip liste">
+	<thead>
+		<tr>
+			<th>ID</th>
+			<th>Titre</th>
+			<th>Statut</th>
+			<th>Global</th>
+			<th>Date</th>
+		</tr>
+	</thead>
+	<tbody>
+	<BOUCLE_audits(QUALISPIP_AUDITS){par date_creation}{inverse}{0,20}>
+		<tr>
+			<td>#ID_AUDIT</td>
+			<td><a href="[(#URL_ECRIRE{qualispip_audit,id_audit=#ID_AUDIT})]">#TITRE</a></td>
+			<td>#STATUT</td>
+			<td>#SCORE_GLOBAL</td>
+			<td>[(#DATE_CREATION|affdate_heure)]</td>
+		</tr>
+	</BOUCLE_audits>
+	</tbody>
+</table>
+</B_audits>
+<p>Aucun audit disponible.</p>
+<//B_audits>

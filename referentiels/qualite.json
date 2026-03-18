@@ -1,0 +1,42 @@
+[
+  {
+    "code": "QLT-001",
+    "referentiel": "qualite",
+    "titre": "La page possède exactement un H1",
+    "description": "Une page structurée doit généralement comporter un seul titre principal H1.",
+    "objectif": "Améliorer la structure documentaire.",
+    "niveau": "important",
+    "poids": 4,
+    "methode": "single_h1",
+    "parametres": {},
+    "messages": {
+      "ok": "La page possède un seul H1.",
+      "warning": "La structure H1 semble perfectible.",
+      "ko": "La page ne possède pas exactement un H1.",
+      "na": "Règle non applicable."
+    },
+    "recommandation": "Structurer la page autour d’un H1 unique.",
+    "version_regle": "1.0.0",
+    "origine": "qualispip"
+  },
+  {
+    "code": "QLT-002",
+    "referentiel": "qualite",
+    "titre": "La page ne contient pas de lien interne cassé détecté",
+    "description": "Les liens internes doivent pointer vers des ressources disponibles.",
+    "objectif": "Améliorer la robustesse de navigation.",
+    "niveau": "critique",
+    "poids": 5,
+    "methode": "links_no_broken_internal",
+    "parametres": {},
+    "messages": {
+      "ok": "Aucun lien interne cassé détecté.",
+      "warning": "Des liens internes semblent cassés.",
+      "ko": "Des liens internes cassés ont été détectés.",
+      "na": "Règle non applicable."
+    },
+    "recommandation": "Corriger ou retirer les liens internes obsolètes.",
+    "version_regle": "1.0.0",
+    "origine": "qualispip"
+  }
+]

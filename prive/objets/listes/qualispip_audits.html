@@ -1,0 +1,28 @@
+<B_liste_audits>
+<table class="spip liste">
+	<thead>
+		<tr>
+			<th>ID</th>
+			<th>Titre</th>
+			<th>Statut</th>
+			<th>Global</th>
+			<th>SEO</th>
+			<th>A11Y</th>
+			<th>Date</th>
+		</tr>
+	</thead>
+	<tbody>
+	<BOUCLE_liste_audits(QUALISPIP_AUDITS){par date_creation}{inverse}>
+		<tr>
+			<td>#ID_AUDIT</td>
+			<td><a href="[(#URL_ECRIRE{qualispip_audit,id_audit=#ID_AUDIT})]">#TITRE</a></td>
+			<td>#STATUT</td>
+			<td>#SCORE_GLOBAL</td>
+			<td>#SCORE_SEO</td>
+			<td>#SCORE_ACCESSIBILITE</td>
+			<td>[(#DATE_CREATION|affdate_heure)]</td>
+		</tr>
+	</BOUCLE_liste_audits>
+	</tbody>
+</table>
+</B_liste_audits>

@@ -1,0 +1,41 @@
+[(#AUTORISER{qualispip,voir}|sinon_interdire_acces)]
+
+<h1>Règles QualiSPIP</h1>
+
+<INCLURE{fond=prive/squelettes/inclure/qualispip_nav,env} />
+
+<B_regles>
+<table class="spip liste">
+	<thead>
+		<tr>
+			<th>Code</th>
+			<th>Référentiel</th>
+			<th>Titre</th>
+			<th>Niveau</th>
+			<th>Poids</th>
+			<th>Actif</th>
+			<th>Action</th>
+		</tr>
+	</thead>
+	<tbody>
+	<BOUCLE_regles(QUALISPIP_REGLES){par referentiel, code}>
+		<tr>
+			<td>#CODE</td>
+			<td>#REFERENTIEL</td>
+			<td>#TITRE</td>
+			<td>#NIVEAU</td>
+			<td>#POIDS</td>
+			<td>[(#ACTIF|oui)Oui][(#ACTIF|non)Non]</td>
+			<td>
+				<a class="btn" href="[(#URL_ECRIRE{qualispip_regles,code=#CODE})]">Voir</a>
+				<a class="btn" href="[(#URL_ACTION_AUTEUR{qualispip_toggle_regle,#ID_REGLE})]">
+					[(#ACTIF|oui)Désactiver][(#ACTIF|non)Activer]
+				</a>
+			</td>
+		</tr>
+	</BOUCLE_regles>
+	</tbody>
+</table>
+</B_regles>
+<p>Aucune règle disponible.</p>
+<//B_regles>

@@ -1,0 +1,22 @@
+[
+  {
+    "code": "HYG-001",
+    "referentiel": "hygiene_editoriale",
+    "titre": "La page possède un titre éditorial exploitable",
+    "description": "Le titre de page doit être renseigné.",
+    "objectif": "Améliorer la qualité éditoriale minimale.",
+    "niveau": "important",
+    "poids": 3,
+    "methode": "title_exists",
+    "parametres": {},
+    "messages": {
+      "ok": "Le titre éditorial est présent.",
+      "warning": "Le titre semble faible.",
+      "ko": "Le titre éditorial est absent.",
+      "na": "Règle non applicable."
+    },
+    "recommandation": "Renseigner un titre clair et utile.",
+    "version_regle": "1.0.0",
+    "origine": "qualispip"
+  }
+]

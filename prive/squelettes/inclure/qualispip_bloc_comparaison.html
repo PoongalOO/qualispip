@@ -1,0 +1,53 @@
+#SET{cmp,#VAL{inc/qualispip_service_history}|charger_fonction{comparer_audits}|?{''}}
+
+[(#REM) Cette variante simple passe plutôt par un noisette avec boucle de base ou inclure PHP dédié ]
+[(#SET{a,#ENV{id_audit_a}})]
+[(#SET{b,#ENV{id_audit_b}})]
+
+<INCLURE{fond=prive/squelettes/inclure/qualispip_nav,env} />
+
+<BOUCLE_a(QUALISPIP_AUDITS){id_audit=#GET{a}}>
+<BOUCLE_b(QUALISPIP_AUDITS){id_audit=#GET{b}}>
+
+<div class="box simple">
+	<h2>Vue synthétique</h2>
+	<table class="spip liste">
+		<thead>
+			<tr>
+				<th>Indicateur</th>
+				<th>Audit #ID_AUDIT</th>
+				<th>Audit #_a:ID_AUDIT</th>
+				<th>Écart</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>Score global</td>
+				<td>#SCORE_GLOBAL</td>
+				<td>#_a:SCORE_GLOBAL</td>
+				<td>[(#_a:SCORE_GLOBAL|moins{#SCORE_GLOBAL})]</td>
+			</tr>
+			<tr>
+				<td>Pages analysées</td>
+				<td>#NB_PAGES_ANALYSEES</td>
+				<td>#_a:NB_PAGES_ANALYSEES</td>
+				<td>[(#_a:NB_PAGES_ANALYSEES|moins{#NB_PAGES_ANALYSEES})]</td>
+			</tr>
+			<tr>
+				<td>KO</td>
+				<td>#NB_KO</td>
+				<td>#_a:NB_KO</td>
+				<td>[(#_a:NB_KO|moins{#NB_KO})]</td>
+			</tr>
+			<tr>
+				<td>Warnings</td>
+				<td>#NB_WARNING</td>
+				<td>#_a:NB_WARNING</td>
+				<td>[(#_a:NB_WARNING|moins{#NB_WARNING})]</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+</BOUCLE_b>
+</BOUCLE_a>

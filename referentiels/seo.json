@@ -1,0 +1,45 @@
+[
+  {
+    "code": "SEO-001",
+    "referentiel": "seo",
+    "titre": "La page possède un titre HTML",
+    "description": "Chaque page doit comporter une balise title non vide.",
+    "objectif": "Améliorer l’identification de la page.",
+    "niveau": "critique",
+    "poids": 5,
+    "methode": "title_exists",
+    "parametres": {
+      "min_length": 10,
+      "max_length": 70
+    },
+    "messages": {
+      "ok": "La page possède un titre exploitable.",
+      "warning": "Le titre existe mais semble perfectible.",
+      "ko": "La page ne possède pas de titre exploitable.",
+      "na": "Règle non applicable."
+    },
+    "recommandation": "Définir un titre unique, descriptif et concis.",
+    "version_regle": "1.0.0",
+    "origine": "qualispip"
+  },
+  {
+    "code": "SEO-002",
+    "referentiel": "seo",
+    "titre": "La page possède une meta description",
+    "description": "Une meta description utile améliore la présentation dans les résultats de recherche.",
+    "objectif": "Améliorer le résumé SEO.",
+    "niveau": "important",
+    "poids": 3,
+    "methode": "meta_description_exists",
+    "parametres": {},
+    "messages": {
+      "ok": "La page possède une meta description.",
+      "warning": "La page ne possède pas de meta description.",
+      "ko": "La page ne possède pas de meta description.",
+      "na": "Règle non applicable."
+    },
+    "recommandation": "Renseigner une meta description informative.",
+    "version_regle": "1.0.0",
+    "origine": "qualispip"
+  }
+]

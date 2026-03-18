@@ -1,0 +1,64 @@
+.qualispip-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 1rem;
+	margin: 1rem 0;
+}
+
+.qualispip-card {
+	background: #fff;
+	border: 1px solid #d9d9d9;
+	border-radius: 8px;
+	padding: 1rem;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.qualispip-card__title {
+	font-size: 0.9rem;
+	color: #666;
+	margin-bottom: 0.35rem;
+}
+
+.qualispip-card__value {
+	font-size: 1.8rem;
+	font-weight: bold;
+	line-height: 1.1;
+}
+
+.qualispip-score-excellent { border-left: 6px solid #2e8b57; }
+.qualispip-score-satisfaisant { border-left: 6px solid #4f8ad9; }
+.qualispip-score-fragile { border-left: 6px solid #d9a441; }
+.qualispip-score-insuffisant { border-left: 6px solid #d97b41; }
+.qualispip-score-critique { border-left: 6px solid #c43d3d; }
+
+.etat_ok td {
+	background: #eef9f0;
+}
+
+.etat_warning td {
+	background: #fff8e8;
+}
+
+.etat_ko td,
+.etat_error td {
+	background: #fdeeee;
+}
+
+.qualispip-nav {
+	margin: 0 0 1rem 0;
+	padding: 0.5rem 0;
+	border-bottom: 1px solid #ddd;
+}
+
+.qualispip-nav ul {
+	display: flex;
+	gap: 1rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.qualispip-nav a {
+	text-decoration: none;
+	font-weight: 600;
+}

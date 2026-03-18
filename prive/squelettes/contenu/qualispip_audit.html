@@ -1,0 +1,117 @@
+[(#AUTORISER{qualispip,voir}|sinon_interdire_acces)]
+<BOUCLE_audit(QUALISPIP_AUDITS){id_audit}>
+<h1>#TITRE</h1>
+
+<INCLURE{fond=prive/squelettes/inclure/qualispip_nav,env} />
+
+<div class="qualispip-cards">
+	<div class="qualispip-card"><div class="qualispip-card__title">Global</div><div class="qualispip-card__value">#SCORE_GLOBAL</div></div>
+	<div class="qualispip-card"><div class="qualispip-card__title">SEO</div><div class="qualispip-card__value">#SCORE_SEO</div></div>
+	<div class="qualispip-card"><div class="qualispip-card__title">Qualité</div><div class="qualispip-card__value">#SCORE_QUALITE</div></div>
+	<div class="qualispip-card"><div class="qualispip-card__title">Accessibilité</div><div class="qualispip-card__value">#SCORE_ACCESSIBILITE</div></div>
+	<div class="qualispip-card"><div class="qualispip-card__title">Hygiène</div><div class="qualispip-card__value">#SCORE_HYGIENE</div></div>
+</div>
+
+<div class="box simple">
+	<p><strong>Statut :</strong> #STATUT</p>
+	<p><strong>Pages analysées :</strong> #NB_PAGES_ANALYSEES</p>
+	<p><strong>Résultats :</strong> #NB_RESULTATS</p>
+	<p><strong>Durée :</strong> #DUREE_MS ms</p>
+	<p><strong>Mémoire pic :</strong> #MEMOIRE_PIC_KO ko</p>
+</div>
+
+<p>
+	<a class="btn" href="[(#URL_ACTION_AUTEUR{qualispip_exporter_audit,#ID_AUDIT-csv})]">Exporter CSV</a>
+	<a class="btn" href="[(#URL_ACTION_AUTEUR{qualispip_exporter_audit,#ID_AUDIT-json})]">Exporter JSON</a>
+	<a class="btn" href="[(#URL_ACTION_AUTEUR{qualispip_exporter_audit,#ID_AUDIT-md})]">Exporter Markdown</a>
+</p>
+
+<B_pages>
+<h2>Pages auditées</h2>
+<table class="spip liste">
+	<thead>
+		<tr>
+			<th>URL</th>
+			<th>Code</th>
+			<th>Titre</th>
+			<th>Global</th>
+			<th>SEO</th>
+			<th>Qualité</th>
+			<th>A11Y</th>
+			<th>Hygiène</th>
+		</tr>
+	</thead>
+	<tbody>
+	<BOUCLE_pages(QUALISPIP_PAGES){id_audit}{par score_page}>
+		<tr>
+			<td>#URL</td>
+			<td>#CODE_HTTP</td>
+			<td>#TITRE_PAGE</td>
+			<td>#SCORE_PAGE</td>
+			<td>#SCORE_SEO</td>
+			<td>#SCORE_QUALITE</td>
+			<td>#SCORE_ACCESSIBILITE</td>
+			<td>#SCORE_HYGIENE</td>
+		</tr>
+	</BOUCLE_pages>
+	</tbody>
+</table>
+</B_pages>
+
+<B_resultats>
+<h2>Résultats</h2>
+<table class="spip liste">
+	<thead>
+		<tr>
+			<th>Règle</th>
+			<th>Référentiel</th>
+			<th>État</th>
+			<th>Poids</th>
+			<th>Valeur</th>
+			<th>Message</th>
+		</tr>
+	</thead>
+	<tbody>
+	<BOUCLE_resultats(QUALISPIP_RESULTATS){id_audit}{par referentiel, code_regle}>
+		<tr class="etat_#ETAT">
+			<td>#CODE_REGLE</td>
+			<td>#REFERENTIEL</td>
+			<td>#ETAT</td>
+			<td>#POIDS</td>
+			<td>#VALEUR_MESUREE</td>
+			<td>#MESSAGE_COURT</td>
+		</tr>
+	</BOUCLE_resultats>
+	</tbody>
+</table>
+</B_resultats>
+
+<B_runs>
+<h2>Journal technique</h2>
+<table class="spip liste">
+	<thead>
+		<tr>
+			<th>Phase</th>
+			<th>Statut</th>
+			<th>Message</th>
+			<th>Début</th>
+			<th>Fin</th>
+			<th>Durée</th>
+		</tr>
+	</thead>
+	<tbody>
+	<BOUCLE_runs(QUALISPIP_RUNS){id_audit}{par date_debut}>
+		<tr class="etat_#STATUT">
+			<td>#PHASE</td>
+			<td>#STATUT</td>
+			<td>#MESSAGE</td>
+			<td>[(#DATE_DEBUT|affdate_heure)]</td>
+			<td>[(#DATE_FIN|affdate_heure)]</td>
+			<td>#DUREE_MS ms</td>
+		</tr>
+	</BOUCLE_runs>
+	</tbody>
+</table>
+</B_runs>
+
+</BOUCLE_audit>
